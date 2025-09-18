@@ -8,8 +8,9 @@ class UserScreen extends StatelessWidget {
   // Función para manejar el cierre de sesión
   Future<void> _logout(BuildContext context) async {
     final storage = FlutterSecureStorage();
-    await storage.delete(key: 'token'); // Elimina el token de almacenamiento seguro
-    
+    await storage.delete(
+        key: 'token'); // Elimina el token de almacenamiento seguro
+
     // Redirige al usuario a la pantalla de inicio de sesión
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (context) => const SignInScreen()),
@@ -22,6 +23,7 @@ class UserScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Pantalla del Usuario'),
+        automaticallyImplyLeading: false,
       ),
       body: Center(
         child: Column(
